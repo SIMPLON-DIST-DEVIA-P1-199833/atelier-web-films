@@ -1,14 +1,14 @@
 # Ma liste de films à voir
 
-La page charge déjà les films depuis l’API Python. Ajoute leur année de sortie, puis montre comment cette valeur arrive dans la carte affichée. **Durée : environ 40 min.**
+La page charge déjà les films depuis l’API Python. Ajoute leur année de sortie côté serveur, puis affiche-la sur chaque carte. Compte environ 40 minutes.
 
 ## Démarrer
 
-Clone le dépôt avec `git clone` en utilisant l’adresse indiquée dans **Code** sur GitHub. Si tu as déjà cloné le dépôt, récupère la version à jour de `main` avant de commencer. Dans le dossier du projet, lance `python serveur.py`, puis ouvre [la liste de films](http://127.0.0.1:8013).
+Sur GitHub, copie l’adresse du dépôt dans **Code**, puis clone-le avec `git clone`. Si tu as déjà le dépôt, mets `main` à jour. Depuis le dossier du projet, lance `python serveur.py` et ouvre [la liste de films](http://127.0.0.1:8013).
 
-Ouvre l’onglet **Réseau** des outils de développement et recharge la page. Sélectionne `/api/films` et repère la méthode, le statut HTTP et les titres dans la réponse JSON. Dans `serveur.py`, retrouve les conditions sur `methode` et `chemin` dans `traiter_requete`, puis le `return` qui correspond à la réponse observée.
+Ouvre l’onglet **Réseau** des outils de développement, puis recharge la page. Sélectionne la requête `/api/films`. Repère sa méthode, son statut HTTP et les titres dans la réponse JSON. Dans `serveur.py`, lis les conditions sur `methode` et `chemin` dans `traiter_requete`. Quel `return` correspond à la réponse ?
 
-Dans [Swagger UI](http://127.0.0.1:8013/docs), ouvre `GET /api/films` et clique sur **Try it out**, puis **Execute**. Relance la requête avec `cas=vide`, puis `cas=panne`. Compare l’URL, le statut HTTP et le corps JSON des trois réponses.
+Dans [Swagger UI](http://127.0.0.1:8013/docs), ouvre `GET /api/films` et clique sur **Try it out**, puis sur **Execute**. Relance la requête une fois avec `cas=vide` et une fois avec `cas=panne`. Compare les URL, les statuts HTTP et les réponses JSON.
 
 ## Ajouter les années côté serveur
 
@@ -20,23 +20,23 @@ Dans `films.py`, ajoute la clé `annee` aux trois dictionnaires de la liste `FIL
 | Kirikou et la Sorcière | 1998 |
 | Les Triplettes de Belleville | 2003 |
 
-Arrête le serveur avec `Ctrl+C`, relance `python serveur.py`, puis recharge la page. Vérifie dans **Réseau** que la réponse de `/api/films` contient les années, même si les cartes ne les affichent pas encore.
+Arrête le serveur avec `Ctrl+C` et relance `python serveur.py`. Recharge la page. Dans **Réseau**, vérifie que la réponse de `/api/films` contient les années. Elles n’apparaissent pas encore sur les cartes.
 
 ## Afficher les années sur les cartes
 
-Le navigateur n’affiche pas le contenu d’un `<template>`. Dans `web/rendu.js`, `modele.content.cloneNode(true)` copie le contenu du modèle pour chaque film. Le JavaScript remplit la copie, puis l’ajoute à la liste affichée.
+Le `<template id="carte-film">` contient le HTML d’une carte. Le navigateur ne l’affiche pas directement. Dans `web/rendu.js`, la variable `modele` désigne ce `<template>`. Pour chaque film, `carteFilm` copie son contenu avec `modele.content.cloneNode(true)` et remplit la copie. Dans `web/app.js`, `append()` ajoute la carte à la liste affichée.
 
 1. Dans `web/index.html`, ajoute un emplacement pour l’année dans le `<template>` de la carte.
-2. Dans `web/rendu.js`, remplis cet emplacement dans `carteFilm` quand le film a une année.
-3. Recharge la page et vérifie que les trois années s’affichent. Ajoute ensuite un film avec le formulaire. Ce film est ajouté à la page sans passer par l’API : sa carte doit s’afficher sans année et sans afficher `undefined` ou `null`.
+2. Dans `web/rendu.js`, complète `carteFilm` pour remplir cet emplacement quand le film a une année.
+3. Recharge la page et vérifie que les trois années s’affichent. Ajoute un film avec le formulaire. Le formulaire ne fait pas de requête à l’API. Vérifie que cette carte n’affiche ni année, ni `undefined`, ni `null`.
 
 <details>
 <summary>Indice pour le rendu</summary>
 
-Donne une classe à l’emplacement de l’année. Dans la copie du modèle, sélectionne cet élément comme tu le fais pour `.titre`. Si `film.annee` est renseigné, écris la valeur avec `textContent`.
+Donne une classe à l’emplacement de l’année. Sélectionne-le dans la copie du contenu du `<template>`, comme pour `.titre`. Si le film a une année, écris `film.annee` avec `textContent`.
 
 </details>
 
-## Montrer le trajet d’une année
+## Retrouver l’année dans le code et la page
 
-Choisis un film et montre où son année est définie dans `films.py`, où elle apparaît dans la réponse JSON de `/api/films`, puis quelle ligne de `carteFilm` l’écrit dans la carte. Retrouve l’élément correspondant dans l’onglet **Éléments**.
+Choisis un film. Repère son année dans `films.py`, puis dans la réponse JSON de `/api/films`. Montre la ligne de `carteFilm` qui l’écrit dans la carte et retrouve l’élément dans l’onglet **Éléments**.
