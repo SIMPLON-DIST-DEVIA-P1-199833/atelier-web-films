@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ma liste de films à voir</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Ma liste de films à voir</h1>
+      <section>
+        <h2>Ajouter un film</h2>
+        <form>
+          <label for="titre">Titre</label>
+          <input id="titre" name="titre" required>
+          <label for="statut">Statut</label>
+          <select id="statut" name="statut">
+            <option>À voir</option>
+            <option>Vu</option>
+          </select>
+          <button type="submit">Ajouter</button>
+        </form>
+      </section>
+      <section>
+        <h2>Mes films</h2>
+        <p id="message-films" role="status"></p>
+        <ul id="films"></ul>
+      </section>
+      <template id="carte-film">
+        <li class="carte">
+          <span class="titre"></span>
+          <span class="statut"></span>
+        </li>
+      </template>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,54 @@
+body {
+  margin: 0;
+  color: #202124;
+  background: #fff;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+main {
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: 1rem;
+}
+
+form {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 24rem;
+}
+
+input,
+select,
+button {
+  min-width: 0;
+  padding: 0.5rem;
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 0.2rem solid #175cc9;
+  outline-offset: 0.15rem;
+}
+
+#films {
+  display: grid;
+  gap: 0.5rem;
+  padding-inline-start: 1.25rem;
+}
+
+.carte {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem;
+  border: 1px solid #9aa0a6;
+  border-radius: 0.35rem;
+  overflow-wrap: anywhere;
+}
+
+.statut {
+  background: #e8f0fe;
+  padding-inline: 0.4rem;
+}

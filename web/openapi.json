@@ -1,0 +1,59 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "API des films",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/films": {
+      "get": {
+        "summary": "Lire la liste des films",
+        "parameters": [
+          {
+            "name": "cas",
+            "in": "query",
+            "description": "Sans valeur, l’API renvoie les films. `vide` renvoie une liste vide, `panne` simule une indisponibilité et `lent` retarde la réponse.",
+            "schema": {
+              "type": "string",
+              "enum": ["vide", "panne", "lent"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Liste des films, éventuellement vide.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["titre", "statut"],
+                    "properties": {
+                      "titre": { "type": "string" },
+                      "statut": { "type": "string", "enum": ["À voir", "Vu"] }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service temporairement indisponible.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["erreur"],
+                  "properties": {
+                    "erreur": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
