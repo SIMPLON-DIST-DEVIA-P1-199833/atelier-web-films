@@ -5,6 +5,7 @@ const message = document.querySelector('#message-films');
 const formulaire = document.querySelector('form');
 const champTitre = document.querySelector('#titre');
 const champStatut = document.querySelector('#statut');
+const champAnnee = document.querySelector('#annee');
 
 async function chargerFilms() {
   message.textContent = 'Chargement…';
@@ -31,7 +32,7 @@ formulaire.addEventListener('submit', (event) => {
   const titre = champTitre.value.trim();
   if (!titre) return;
 
-  const film = { titre, statut: champStatut.value };
+  const film = { titre, statut: champStatut.value, annee: champAnnee.value };
   liste.append(carteFilm(film));
   formulaire.reset();
   champTitre.focus();

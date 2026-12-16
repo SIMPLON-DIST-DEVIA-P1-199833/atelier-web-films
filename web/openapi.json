@@ -31,7 +31,8 @@
                     "required": ["titre", "statut"],
                     "properties": {
                       "titre": { "type": "string" },
-                      "statut": { "type": "string", "enum": ["À voir", "Vu"] }
+                      "statut": { "type": "string", "enum": ["À voir", "Vu"] },
+                      "annee": { "type": "string", "format": "date", "pattern": "^\\d{4}$" }
                     }
                   }
                 }
