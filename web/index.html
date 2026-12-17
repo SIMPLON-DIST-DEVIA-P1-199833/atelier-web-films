@@ -15,6 +15,8 @@
         <form>
           <label for="titre">Titre</label>
           <input id="titre" name="titre" required>
+          <label for="annee">Annee</label>
+          <input id="annee" type="integer" pattern="\d{4}" maxlength="4"  required />
           <label for="statut">Statut</label>
           <select id="statut" name="statut">
             <option>À voir</option>
@@ -31,6 +33,7 @@
       <template id="carte-film">
         <li class="carte">
           <span class="titre"></span>
+          <span class="annee"></span>
           <span class="statut"></span>
         </li>
       </template>
